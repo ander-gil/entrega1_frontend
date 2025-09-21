@@ -1,0 +1,44 @@
+<div class="login-container">
+  <form (ngSubmit)="onSubmit()" #loginForm="ngForm" class="login-form">
+
+    <input
+      type="text"
+      [value]="username()"
+      (input)="username.set($any($event.target).value)"
+      name="username"
+      required
+      class="login-input"
+      placeholder="user"
+    >
+
+    <input
+      type="password"
+      [value]="password()"
+      (input)="password.set($any($event.target).value)"
+      name="password"
+      required
+      class="login-input"
+      placeholder="password"
+    >
+
+    <button
+      type="submit"
+      [disabled]="isLoading()"
+      class="login-button"
+      [class.loading]="isLoading()"
+    >
+      @if (isLoading()) {
+        Iniciando sesión...
+      } @else {
+        Log In
+      }
+    </button>
+
+    @if (errorMessage()) {
+      <div class="error-message">
+        {{errorMessage()}}
+      </div>
+    }
+
+  </form>
+</div>

@@ -1,0 +1,97 @@
+[
+  {
+    "id": 1,
+    "name": "Desarrollo Web",
+    "price": 1200,
+    "originalPrice": 1500,
+    "description": "Desarrollo de aplicaciones web modernas usando tecnologías como Angular, React y Vue.js. Incluye diseño responsive, optimización SEO y integración de APIs.",
+    "image": "assets/images/desarrollo_web.png",
+    "promotion": true,
+    "category": "Desarrollo"
+  },
+  {
+    "id": 2,
+    "name": "Desarrollo Móvil",
+    "price": 1500,
+    "description": "Creación de aplicaciones móviles nativas e híbridas para iOS y Android. Utilizamos Flutter, React Native y desarrollo nativo.",
+    "image": "assets/images/movilIT.png",
+    "promotion": false,
+    "category": "Desarrollo"
+  },
+  {
+    "id": 3,
+    "name": "Consultoría IT",
+    "price": 800,
+    "originalPrice": 1000,
+    "description": "Asesoramiento tecnológico para empresas. Análisis de infraestructura, optimización de procesos y estrategias de transformación digital.",
+    "image": "assets/images/serviciosIT.png",
+    "promotion": true,
+    "category": "Consultoría"
+  },
+  {
+    "id": 4,
+    "name": "Cloud Computing",
+    "price": 1000,
+    "description": "Migración y gestión de servicios en la nube usando AWS, Azure y Google Cloud Platform. Configuración de infraestructura escalable.",
+    "image": "assets/images/cloud.png",
+    "promotion": false,
+    "category": "Infraestructura"
+  },
+  {
+    "id": 5,
+    "name": "Ciberseguridad",
+    "price": 1300,
+    "originalPrice": 1800,
+    "description": "Auditorías de seguridad, implementación de protocolos de protección de datos y servicios de monitoreo de amenazas.",
+    "image": "assets/images/ciberseguridad2025.png",
+    "promotion": true,
+    "category": "Seguridad"
+  },
+  {
+    "id": 6,
+    "name": "DevOps",
+    "price": 1100,
+    "description": "Implementación de pipelines CI/CD, automatización de despliegues y gestión de infraestructura como código.",
+    "image": "assets/images/devops.png",
+    "promotion": false,
+    "category": "Infraestructura"
+  },
+  {
+    "id": 7,
+    "name": "Inteligencia Artificial",
+    "price": 2000,
+    "originalPrice": 2500,
+    "description": "Desarrollo de soluciones de IA y Machine Learning. Análisis predictivo, chatbots inteligentes y automatización de procesos.",
+    "image": "assets/images/inteligencia_artificial.png",
+    "promotion": true,
+    "category": "IA"
+  },
+  {
+    "id": 8,
+    "name": "E-commerce",
+    "price": 1400,
+    "description": "Desarrollo de tiendas online completas con gestión de inventario, pasarelas de pago y sistemas de envío integrados.",
+    "image": "assets/images/e-comerce.png",
+    "promotion": false,
+    "category": "Desarrollo"
+  },
+  {
+    "id": 9,
+    "name": "Análisis de Datos",
+    "price": 900,
+    "originalPrice": 1200,
+    "description": "Servicios de Big Data, análisis estadístico y creación de dashboards interactivos para la toma de decisiones empresariales.",
+    "image": "assets/images/analisi_de_datos.png",
+    "promotion": true,
+    "category": "Análisis"
+  },
+  {
+    "id": 10,
+    "name": "Soporte Técnico",
+    "price": 600,
+    "description": "Soporte técnico especializado 24/7, mantenimiento de sistemas y resolución de incidencias críticas para empresas.",
+    "image": "assets/images/soporte_tecnico.png",
+    "promotion": false,
+    "category": "Soporte"
+  }
+]

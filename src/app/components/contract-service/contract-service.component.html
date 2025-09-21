@@ -1,0 +1,179 @@
+<div class="contract-container">
+  <div class="contract-content">
+    <h1 class="contract-title">Contratar Servicio</h1>
+
+    <!-- Service Info -->
+    <div class="service-info-card">
+      <div class="service-header">
+        <img [src]="service().image" [alt]="service().name" class="service-image">
+        <div class="service-details">
+          <h2 class="service-name">{{service().name}}</h2>
+          <p class="service-description">{{service().description}}</p>
+          <p class="service-price">${{service().price}}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contract Form -->
+    <div class="contract-form-card">
+      <h3 class="form-title">Información de Contratación</h3>
+
+      <form (ngSubmit)="submitContract()" #contractForm="ngForm">
+        <div class="form-grid">
+          <!-- Cliente Info -->
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Nombre Completo:</label>
+              <input
+                type="text"
+                [(ngModel)]="contractData.customerName"
+                name="customerName"
+                required
+                class="form-input"
+                placeholder="Tu nombre completo"
+              >
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email:</label>
+              <input
+                type="email"
+                [(ngModel)]="contractData.email"
+                name="email"
+                required
+                class="form-input"
+                placeholder="tu@email.com"
+              >
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Teléfono:</label>
+              <input
+                type="tel"
+                [(ngModel)]="contractData.phone"
+                name="phone"
+                required
+                class="form-input"
+                placeholder="+1234567890"
+              >
+            </div>
+            <div class="form-group">
+              <label class="form-label">Empresa:</label>
+              <input
+                type="text"
+                [(ngModel)]="contractData.company"
+                name="company"
+                class="form-input"
+                placeholder="Nombre de tu empresa (opcional)"
+              >
+            </div>
+          </div>
+
+          <!-- Service Details -->
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Cantidad:</label>
+              <select
+                [(ngModel)]="contractData.quantity"
+                name="quantity"
+                required
+                class="form-select"
+                (change)="updateTotal()"
+              >
+                <option value="1">1 Servicio</option>
+                <option value="2">2 Servicios</option>
+                <option value="3">3 Servicios</option>
+                <option value="5">5 Servicios</option>
+                <option value="10">10 Servicios</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Fecha Inicio Deseada:</label>
+              <input
+                type="date"
+                [(ngModel)]="contractData.startDate"
+                name="startDate"
+                required
+                class="form-input"
+                [min]="getMinDate()"
+              >
+            </div>
+          </div>
+
+          <!-- Requirements -->
+          <div class="form-group-full">
+            <label class="form-label">Requisitos Específicos:</label>
+            <textarea
+              [(ngModel)]="contractData.requirements"
+              name="requirements"
+              rows="4"
+              class="form-textarea"
+              placeholder="Describe tus requisitos específicos, características especiales, etc."
+            ></textarea>
+          </div>
+
+          <!-- Total -->
+          <div class="total-section">
+            <div class="total-header">
+              <span class="total-label">Total:</span>
+              <span class="total-amount">${{totalAmount()}}</span>
+            </div>
+            @if (contractData.quantity > 1) {
+              <p class="total-breakdown">
+                {{contractData.quantity}} × ${{service().price}} = ${{totalAmount()}}
+              </p>
+            }
+          </div>
+
+          <!-- Terms -->
+          <div class="terms-section">
+            <label class="terms-label">
+              <input
+                type="checkbox"
+                [(ngModel)]="contractData.acceptTerms"
+                name="acceptTerms"
+                required
+                class="terms-checkbox"
+              >
+              <span class="terms-text">
+                Acepto los <a href="#" class="terms-link">términos y condiciones</a>
+                y la <a href="#" class="terms-link">política de privacidad</a>
+              </span>
+            </label>
+          </div>
+
+          <!-- Buttons -->
+          <div class="button-section">
+            <button
+              type="submit"
+              [disabled]="!contractForm.valid || isSubmitting()"
+              class="submit-button"
+              [class.disabled]="!contractForm.valid || isSubmitting()"
+            >
+              @if (isSubmitting()) {
+                Procesando...
+              } @else {
+                Contratar Ahora
+              }
+            </button>
+            <a routerLink="/services" class="back-button">
+              ← Volver a Servicios
+            </a>
+          </div>
+        </div>
+      </form>
+
+      <!-- Success Message -->
+      @if (contractSubmitted()) {
+        <div class="success-message">
+          <h3 class="success-title">¡Contratación Exitosa!</h3>
+          <p class="success-text">
+            Hemos recibido tu solicitud de contratación para <strong>{{service().name}}</strong>.
+            Te contactaremos en las próximas 24 horas al email <strong>{{contractData.email}}</strong>
+          </p>
+        </div>
+      }
+    </div>
+  </div>
+</div>
